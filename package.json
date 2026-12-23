@@ -2,7 +2,21 @@
   "name": "event-management-website",
   "version": "1.0.0",
   "private": true,
+  "type": "module",
   "scripts": {
-    "build": "node -e \"const fs=require('fs'),p=require('path');fs.rmSync('dist',{recursive:true,force:true});fs.mkdirSync('dist/assets',{recursive:true});for(const f of fs.readdirSync('.'))if(f.endsWith('.html')||f==='styles.css')fs.copyFileSync(f,p.join('dist',f));for(const f of fs.readdirSync('assets'))if(!f.endsWith('.md'))fs.copyFileSync(p.join('assets',f),p.join('dist/assets',f));console.log('Built dist/ for Netlify');\""
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.0"
   }
 }
