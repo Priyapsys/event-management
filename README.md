@@ -1,66 +1,48 @@
-# Event Studio — event management website
+# Hawkance — Event Management Website
 
-A one-page event management website built as a San Rita-style terrain
-experience: a persistent topographic canvas behind the whole page, and
-scrolling moves a camera that zooms in/out, pans and dives through sections
-instead of a plain linear page.
-
-Motion included:
-
-- Pinned hero dive — contour terrain zooms/rotates, headline lines fly apart
-  and scale, photo cards sweep in and grow, hotspots pulse
-- Zoom gate — a framed festival image expands to full screen while the
-  display word scales up
-- Services — images zoom inside their frames, cards drift at different depths
-- Process — pinned horizontal trail; scrolling moves the route sideways and
-  a marker travels along the dashed trail
-- Field notes — scattered tilted photo cards at different parallax depths
-  over a giant outlined word
-- About — words light up one by one as you scroll
-- Grain overlay, map HUD (section / coordinates / elevation), velocity-reactive
-  marquee, lerped smooth scroll camera
-- `prefers-reduced-motion` disables the pinned/zoom effects
-
-Palette/type from the chosen reference: highlighter mint `#e2ffcc`, carbon
-ink `#161b13`, sage `#84907f`, forest `#2d3329`, topo gray `#dde2e4`,
-Bebas Neue display, JetBrains Mono UI, sharp corners, flat outlined buttons.
-
-No San Rita pictures, text or branding are used. Images in `assets/` are
-temporary Pexels stock placeholders (see `assets/CREDITS.md`) — they are not
-the owner's events. Replace them with real photos/videos before launch.
+A fresh build in the San Rita style reference, adapted for Hawkance event
+management. This folder is separate from the older `event-management-website`
+folder — that working site was not touched.
 
 ## Open it
 
-Open `index.html` in any browser. No build step and no server needed.
-Scroll normally — hero, zoom gate and process are short pinned scroll
-sequences that track your scroll directly and work with touch. The zoom gate also spreads as a circle on scroll. Click the
-Weddings/Fests/Birthdays hotspots to dive into a section, and click any
-photo card to zoom it. The Who we are section has five generated CEO placeholder
-pictures (`assets/ceo-1.jpg` to `assets/ceo-5.jpg`) — replace names, roles
-and pictures with real details.
+- Double-click `index.html`, or
+- Open this folder in Antigravity and preview `index.html`.
 
-## Files
+Files:
+- `index.html` — page structure + JavaScript (inline, so it also works where
+  separate `.js` files are blocked)
+- `styles.css` — the full San Rita token system and layout
+- `DESIGN.md` — the style reference summary this build follows
+- `assets/` — temporary placeholder photos (see `assets/CREDITS.md`)
 
-- `index.html` — all sections + inline scroll-motion engine and form handling
-  (inline because the owner's PC blocks writing a separate `.js` file)
-- `styles.css` — design system, pinned stages, responsive + reduced motion
-- `assets/` — temporary images now; your own event photos/videos later
+## What was copied from the reference
 
-## Before launch — replace these placeholders
+- Colours: highlighter mint `#e2ffcc`, sage `#84907f`, carbon ink `#161b13`,
+  forest charcoal `#2d3329`, topo gray `#dde2e4`
+- Massive condensed display headlines (Bebas Neue standing in for F37stout),
+  line-height 0.90, mint on dark / overlapping photography
+- Mono uppercase UI text at 10/12/16px, -0.01em tracking
+- 1px outlined ghost buttons ("SHOW TRAILS"), 0px radius, no shadows
+- Alternating full-bleed light/dark bands, 67px section rhythm
+- Tilted scrapbook photo cluster (-8°/+12°/+4°/-4°) on carbon ink
+- Circular icon badge, scroll cue, footer caption block
+- Click-to-move flow: Show trails menu, chapter index, hotspots, service rows
+  and process markers all move you through the site, with a polygon wipe
 
-1. **Brand name:** "Event Studio" is a placeholder. Search and replace it in
-   `index.html` (title, header, footer) once the real name is final.
-2. **Enquiry form:** it validates and prepares a copyable enquiry summary.
-   Connect it to your real email, WhatsApp number or a form service.
-3. **Photos:** replace the temporary images in `assets/` with your own,
-   keeping the same filenames to avoid editing HTML, and remove the
-   "Temporary image" captions.
-4. **Contact details:** add real phone, email, city and social links.
-5. **Services/prices:** starter content — edit to match what you offer.
+## What was adapted for Hawkance
 
-## Note on location
+- Trails became event chapters: Start, Services, Process, Who we are, CEOs,
+  Enquire
+- Route markers became the planning process: Idea → Venue → Design → Vendors
+  → Show day
+- Added an enquiry form (name, phone, event type, date, city, guests, budget)
 
-This is a completely separate project folder. It does not belong inside
-`my_project` (GlobalPay). Open this `event-management-website` folder in
-Antigravity as its own project when you want to edit it.
-# event-management
+## Placeholders to replace later
+
+- All photos in `assets/` are temporary stock / generated placeholders —
+  swap in real event photos and videos when you have them
+- CEO names ("CEO 01 — Name to add") and portraits
+- Business WhatsApp number: add it in `index.html` to turn the enquiry form
+  into a one-tap WhatsApp send (currently it prepares a copy-ready message)
+- No San Rita pictures, branding or copy were used
