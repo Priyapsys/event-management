@@ -1,0 +1,1005 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Event Studio — event management for weddings, birthdays, corporate events, college fests and private parties.">
+  <title>Event Studio — We Plan The Day You Live It</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+
+  <!-- Persistent topographic terrain: the camera dives/zooms as you scroll -->
+  <canvas id="terrainCanvas" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="scroll-progress" aria-hidden="true"><span id="scrollProgress"></span></div>
+
+  <!-- Map HUD -->
+  <div class="hud hud-left" aria-hidden="true">
+    <span id="hudSection">BASE CAMP</span>
+    <span id="hudCoords">13.0827° N / 80.2707° E</span>
+    <span id="hudElevation">ELEV 000M</span>
+  </div>
+  <div class="hud hud-right" aria-hidden="true">
+    <span class="hud-dot is-active"></span>
+    <span class="hud-dot"></span>
+    <span class="hud-dot"></span>
+    <span class="hud-dot"></span>
+    <span class="hud-dot"></span>
+    <span class="hud-dot"></span>
+    <span class="hud-dot"></span>
+    <span class="hud-dot"></span>
+  </div>
+
+  <header class="site-header" id="top">
+    <a class="wordmark" href="#top" aria-label="Event Studio home">
+      <span>EVENT</span><span class="wordmark-mint">STUDIO</span>
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="#services">Services</a>
+      <a href="#process">Process</a>
+      <a href="#field-notes">Field notes</a>
+      <a href="#about">About</a>
+      <a href="#who-we-are">Who we are</a>
+    </nav>
+    <a class="button button-small" href="#enquire">Enquire ↗</a>
+  </header>
+
+  <main id="main">
+    <!-- ============ HERO: pinned scroll-zoom dive ============ -->
+    <section class="hero-scroll" id="heroScroll" aria-labelledby="hero-title">
+      <div class="hero-stage">
+        <svg class="hero-contours" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <g fill="none" stroke="#84907f" stroke-width="1.6">
+            <path d="M-120 160 C240 60 520 250 860 150 S1300 40 1580 170"></path>
+            <path d="M-120 240 C260 140 560 330 900 230 S1320 120 1580 250"></path>
+            <path d="M-120 330 C280 230 600 420 940 320 S1340 210 1580 340"></path>
+            <path d="M-120 430 C300 330 640 520 980 420 S1360 310 1580 440"></path>
+            <path d="M-120 540 C320 440 680 630 1020 530 S1380 420 1580 550"></path>
+            <path d="M-120 660 C340 560 720 750 1060 650 S1400 540 1580 670"></path>
+          </g>
+          <g fill="none" stroke="#2d3329" stroke-width="1.4" opacity="0.7">
+            <circle cx="1120" cy="300" r="70"></circle>
+            <circle cx="1120" cy="300" r="125"></circle>
+            <circle cx="1120" cy="300" r="185"></circle>
+            <circle cx="1120" cy="300" r="250"></circle>
+            <circle cx="1120" cy="300" r="320"></circle>
+          </g>
+          <path class="hero-route" d="M40 830 C360 700 560 850 820 720 C1060 600 1220 700 1420 560" fill="none" stroke="#161b13" stroke-width="3" stroke-dasharray="12 12"></path>
+        </svg>
+
+        <figure class="hero-photo" data-temp-image>
+          <img src="assets/hero-wedding.jpg" alt="Temporary stock image of an outdoor wedding reception with string lights">
+          <figcaption>Temporary image — replace with yours</figcaption>
+        </figure>
+
+        <figure class="hero-photo-small hero-photo-a" aria-hidden="true">
+          <img src="assets/festival.jpg" alt="">
+        </figure>
+        <figure class="hero-photo-small hero-photo-b" aria-hidden="true">
+          <img src="assets/birthday.jpg" alt="">
+        </figure>
+
+        <div class="hero-copy">
+          <p class="eyebrow">Event management / First season now booking</p>
+          <h1 class="hero-title" id="hero-title">
+            <span class="line line-1">We plan</span>
+            <span class="line line-2">the day</span>
+            <span class="line line-3">you live it.</span>
+          </h1>
+          <div class="hero-bottom">
+            <p class="hero-text">
+              Weddings, birthdays, corporate events, college fests and private parties —
+              planned on one clear route, from the first idea to the last song.
+            </p>
+            <div class="hero-actions">
+              <a class="button button-dark" href="#enquire">Start an enquiry ↗</a>
+              <a class="button" href="#services">See services</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-scroll-hint" aria-hidden="true">
+          <span>Scroll to enter the territory</span>
+          <span class="scroll-arrow">↓</span>
+        </div>
+        <button class="hotspot hotspot-1" type="button" data-dive="#services" data-dive-label="Weddings"><span></span><em>Weddings ↗</em></button>
+        <button class="hotspot hotspot-2" type="button" data-dive="#field-notes" data-dive-label="Fests"><span></span><em>Fests ↗</em></button>
+        <button class="hotspot hotspot-3" type="button" data-dive="#enquire" data-dive-label="Birthdays"><span></span><em>Birthdays ↗</em></button>
+      </div>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track" id="marqueeTrack">
+        <span>Weddings ✦ Birthdays ✦ Corporate ✦ College fests ✦ Private parties ✦&nbsp;</span>
+        <span>Weddings ✦ Birthdays ✦ Corporate ✦ College fests ✦ Private parties ✦&nbsp;</span>
+      </div>
+    </div>
+
+    <!-- ============ ZOOM GATE: image expands to full screen ============ -->
+    <section class="zoom-gate" id="zoomGate" aria-label="Enter the territory">
+      <div class="zoom-stage">
+        <div class="zoom-frame">
+          <img src="assets/festival.jpg" alt="Temporary stock image of a festival crowd facing stage lights">
+          <div class="zoom-shade"></div>
+        </div>
+        <h2 class="zoom-word"><span>Enter</span><span>the territory</span></h2>
+        <p class="zoom-caption">Every event is a terrain. We map it before we build it.</p>
+      </div>
+    </section>
+
+    <!-- ============ SERVICES ============ -->
+    <section class="section section-light" id="services" data-hud="SERVICES" aria-labelledby="services-title">
+      <div class="section-head">
+        <p class="eyebrow reveal">01 / Services</p>
+        <h2 class="display display-dark scrub-title" id="services-title">What<br><span>we do</span></h2>
+        <p class="section-intro reveal">
+          Pick the full route or only the parts you need. Every plan starts with your date,
+          your people and your budget — written down before anything is booked.
+        </p>
+      </div>
+
+      <div class="service-grid">
+        <article class="service-card reveal" data-speed="0.06">
+          <div class="service-media"><img src="assets/wedding-table.jpg" alt="Temporary stock image of a wedding reception table"></div>
+          <p class="card-number">01</p>
+          <h3>Weddings</h3>
+          <p>Venue, decor, food, music, guest flow and the full day timeline.</p>
+          <ul>
+            <li>Planning + coordination</li>
+            <li>Vendor shortlisting</li>
+            <li>On-the-day running</li>
+          </ul>
+          <a href="#enquire" data-event-type="Wedding">Plan a wedding ↗</a>
+        </article>
+
+        <article class="service-card reveal" data-speed="-0.04">
+          <div class="service-media"><img src="assets/birthday.jpg" alt="Temporary stock image of friends celebrating a birthday with a cake"></div>
+          <p class="card-number">02</p>
+          <h3>Birthdays</h3>
+          <p>Themes, cakes, games, photo corners and parties for every age.</p>
+          <ul>
+            <li>Theme + decor setup</li>
+            <li>Food + entertainment</li>
+            <li>Return gifts + extras</li>
+          </ul>
+          <a href="#enquire" data-event-type="Birthday">Plan a birthday ↗</a>
+        </article>
+
+        <article class="service-card reveal" data-speed="0.05">
+          <div class="service-media"><img src="assets/corporate.jpg" alt="Temporary stock image of a corporate presentation audience"></div>
+          <p class="card-number">03</p>
+          <h3>Corporate</h3>
+          <p>Launches, office parties, conferences and team days that start on time.</p>
+          <ul>
+            <li>Stage + sound + screens</li>
+            <li>Registration desk</li>
+            <li>Run-of-show control</li>
+          </ul>
+          <a href="#enquire" data-event-type="Corporate event">Plan a corporate event ↗</a>
+        </article>
+
+        <article class="service-card reveal" data-speed="-0.06">
+          <div class="service-media"><img src="assets/festival.jpg" alt="Temporary stock image of a festival crowd and stage lights"></div>
+          <p class="card-number">04</p>
+          <h3>Fests + parties</h3>
+          <p>College fests and private parties with energy — and a plan behind it.</p>
+          <ul>
+            <li>Line-up + stage flow</li>
+            <li>Stalls + crowd flow</li>
+            <li>After-party cleanup plan</li>
+          </ul>
+          <a href="#enquire" data-event-type="College fest / private party">Plan a fest or party ↗</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ PROCESS: pinned horizontal trail ============ -->
+    <section class="process-scroll" id="process" data-hud="THE ROUTE" aria-labelledby="process-title">
+      <div class="process-stage">
+        <div class="process-head">
+          <p class="eyebrow eyebrow-mint">02 / The route</p>
+          <h2 class="display display-mint" id="process-title">Idea to last song</h2>
+          <p class="section-intro">Keep scrolling — the trail moves sideways. Four checkpoints, no surprises.</p>
+        </div>
+
+        <svg class="trail-svg" viewBox="0 0 1600 220" preserveAspectRatio="none" aria-hidden="true">
+          <path id="trailPath" d="M0 170 C260 60 460 210 760 110 C1060 10 1280 190 1600 80" fill="none" stroke="#e2ffcc" stroke-width="3" stroke-dasharray="12 12"></path>
+          <circle id="trailDot" cx="0" cy="170" r="11" fill="#e2ffcc" stroke="#161b13" stroke-width="3"></circle>
+        </svg>
+
+        <ol class="route-track" id="routeTrack">
+          <li class="route-step tilt-left">
+            <p class="step-marker">START</p>
+            <h3>Tell us the day</h3>
+            <p>Event type, date, city, guests and budget. Ten minutes, no pressure.</p>
+            <span class="step-coord">13.0827° N</span>
+          </li>
+          <li class="route-step tilt-right">
+            <p class="step-marker">CHECKPOINT 01</p>
+            <h3>We map it</h3>
+            <p>Theme, venue options, vendors and a clear estimate — item by item.</p>
+            <span class="step-coord">80.2707° E</span>
+          </li>
+          <li class="route-step tilt-left-soft">
+            <p class="step-marker">CHECKPOINT 02</p>
+            <h3>We build it</h3>
+            <p>Bookings, decor, food, music and rehearsals, confirmed in writing.</p>
+            <span class="step-coord">ELEV 240M</span>
+          </li>
+          <li class="route-step tilt-right-soft">
+            <p class="step-marker">FINISH</p>
+            <h3>You live it</h3>
+            <p>We run the timeline on the day. You stay with your people.</p>
+            <span class="step-coord">LAST SONG ♪</span>
+          </li>
+          <li class="route-step route-step-cta tilt-left">
+            <p class="step-marker">YOUR TURN</p>
+            <h3>Start here</h3>
+            <p>Your date is the first coordinate. The rest is our job.</p>
+            <a class="button button-dark" href="#enquire">Start an enquiry ↗</a>
+          </li>
+        </ol>
+        <p class="process-progress" aria-hidden="true"><span id="processBar"></span></p>
+      </div>
+    </section>
+
+    <!-- ============ FIELD NOTES: scattered photo terrain ============ -->
+    <section class="section section-dark field-notes" id="field-notes" data-hud="FIELD NOTES" aria-labelledby="notes-title">
+      <div class="section-head section-head-dark">
+        <p class="eyebrow eyebrow-mint reveal">03 / Field notes</p>
+        <h2 class="display display-mint scrub-title" id="notes-title">The<br>terrain</h2>
+        <p class="section-intro reveal">
+          Temporary stock images for now, scattered like a field logbook.
+          Our first real events will replace every one of these frames.
+        </p>
+      </div>
+
+      <div class="photo-terrain">
+        <figure class="photo-card pc-1" data-speed="0.10" data-rotate="-7">
+          <img src="assets/hero-wedding.jpg" alt="Temporary stock image of an outdoor wedding under string lights">
+          <figcaption><span>Weddings</span><em>Temporary image</em></figcaption>
+        </figure>
+        <figure class="photo-card pc-2" data-speed="-0.07" data-rotate="5">
+          <img src="assets/festival.jpg" alt="Temporary stock image of a festival stage and crowd">
+          <figcaption><span>Fests</span><em>Temporary image</em></figcaption>
+        </figure>
+        <figure class="photo-card pc-3" data-speed="0.05" data-rotate="-3">
+          <img src="assets/birthday.jpg" alt="Temporary stock image of a birthday celebration">
+          <figcaption><span>Birthdays</span><em>Temporary image</em></figcaption>
+        </figure>
+        <figure class="photo-card pc-4" data-speed="-0.11" data-rotate="8">
+          <img src="assets/decor-table.jpg" alt="Temporary stock image of an elegant event table">
+          <figcaption><span>Decor</span><em>Temporary image</em></figcaption>
+        </figure>
+        <figure class="photo-card pc-5" data-speed="0.08" data-rotate="-5">
+          <img src="assets/corporate.jpg" alt="Temporary stock image of a corporate event audience">
+          <figcaption><span>Corporate</span><em>Temporary image</em></figcaption>
+        </figure>
+        <figure class="photo-card pc-6" data-speed="-0.05" data-rotate="3">
+          <img src="assets/wedding-table.jpg" alt="Temporary stock image of a wedding table setting">
+          <figcaption><span>Receptions</span><em>Temporary image</em></figcaption>
+        </figure>
+        <p class="terrain-word" aria-hidden="true">EXPLORE</p>
+      </div>
+    </section>
+
+    <!-- ============ ABOUT: word-by-word scrub ============ -->
+    <section class="section section-sage" id="about" data-hud="ABOUT" aria-labelledby="about-title">
+      <p class="eyebrow reveal">04 / About</p>
+      <h2 class="display display-dark scrub-title" id="about-title">New team.<br><span>Serious planning.</span></h2>
+
+      <p class="scrub-words" id="scrubWords">
+        We are rookies in event management — and we plan like it matters,
+        because your day only happens once. Written estimates. Confirmed vendors.
+        Backup plans for rain, power and late arrivals. One person who answers when you call.
+      </p>
+
+      <div class="about-grid">
+        <figure class="about-photo" data-speed="0.05">
+          <img src="assets/decor-table.jpg" alt="Temporary stock image of an event table with flowers">
+          <figcaption>Temporary image — replace with your team</figcaption>
+        </figure>
+        <div class="about-copy reveal">
+          <p>
+            Bring us a rough idea or a full board of references.
+            <a class="serif-link" href="#enquire">Start with the date</a> — we will map the rest.
+          </p>
+          <ul class="about-points">
+            <li><strong>Clear budget</strong><span>Item-by-item estimate before booking</span></li>
+            <li><strong>One contact</strong><span>The same person from enquiry to event day</span></li>
+            <li><strong>Backup plan</strong><span>Rain, power and timing — covered in advance</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ============ WHO WE ARE / CEOs ============ -->
+    <section class="section section-light who-we-are" id="who-we-are" data-hud="WHO WE ARE" aria-labelledby="team-title">
+      <div class="section-head">
+        <p class="eyebrow reveal">05 / Who we are</p>
+        <h2 class="display display-dark scrub-title" id="team-title">Meet<br><span>the CEOs</span></h2>
+        <p class="section-intro reveal">
+          Five founders, hands-on with every event. You talk to the people
+          who plan it, price it and run it on the day — no hand-offs.
+        </p>
+      </div>
+
+      <div class="team-grid">
+        <article class="team-card reveal" data-speed="0.05" data-rotate="-3">
+          <figure class="team-photo">
+            <img src="assets/ceo-1.jpg" alt="Generated placeholder portrait for CEO 1 — replace with real photo">
+            <figcaption><span>Generated picture</span><em>Replace with yours</em></figcaption>
+          </figure>
+          <p class="team-role">Co-founder / CEO</p>
+          <h3>CEO Name 01</h3>
+          <p>Leads planning, vendors and the event-day run sheet. First call to last song.</p>
+        </article>
+
+        <article class="team-card reveal" data-speed="-0.04" data-rotate="3">
+          <figure class="team-photo">
+            <img src="assets/ceo-2.jpg" alt="Generated placeholder portrait for CEO 2 — replace with real photo">
+            <figcaption><span>Generated picture</span><em>Replace with yours</em></figcaption>
+          </figure>
+          <p class="team-role">Co-founder / CEO</p>
+          <h3>CEO Name 02</h3>
+          <p>Leads design, decor and guest experience. Makes the terrain look like the plan.</p>
+        </article>
+
+
+        <article class="team-card reveal" data-speed="0.06" data-rotate="2">
+          <figure class="team-photo">
+            <img src="assets/ceo-3.jpg" alt="Generated placeholder portrait for CEO 3 — replace with real photo">
+            <figcaption><span>Generated picture</span><em>Replace with yours</em></figcaption>
+          </figure>
+          <p class="team-role">Co-founder / CEO</p>
+          <h3>CEO Name 03</h3>
+          <p>Leads production, stage, sound and lighting. The show runs on his cue sheet.</p>
+        </article>
+
+        <article class="team-card reveal" data-speed="-0.05" data-rotate="-2">
+          <figure class="team-photo">
+            <img src="assets/ceo-4.jpg" alt="Generated placeholder portrait for CEO 4 — replace with real photo">
+            <figcaption><span>Generated picture</span><em>Replace with yours</em></figcaption>
+          </figure>
+          <p class="team-role">Co-founder / CEO</p>
+          <h3>CEO Name 04</h3>
+          <p>Leads food, hospitality and guest flow. Nobody waits, nobody wonders.</p>
+        </article>
+
+        <article class="team-card reveal" data-speed="0.04" data-rotate="4">
+          <figure class="team-photo">
+            <img src="assets/ceo-5.jpg" alt="Generated placeholder portrait for CEO 5 — replace with real photo">
+            <figcaption><span>Generated picture</span><em>Replace with yours</em></figcaption>
+          </figure>
+          <p class="team-role">Co-founder / CEO</p>
+          <h3>CEO Name 05</h3>
+          <p>Leads music, entertainment and after-party energy. Last song is his department.</p>
+        </article>
+
+        <div class="team-note reveal">
+          <p class="eyebrow">The crew</p>
+          <p>
+            Behind the CEOs is a small crew for setup, sound, food coordination and
+            guest flow — scaled up or down for your event size.
+          </p>
+          <a class="button button-dark" href="#enquire">Work with us ↗</a>
+          <p class="team-note-small">Replace CEO names, roles and generated pictures with your real details before launch.</p>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ============ VALUES (reference About structure) ============ -->
+    <section class="section section-dark values" id="values" data-hud="VALUES" aria-labelledby="values-title">
+      <div class="section-head section-head-dark">
+        <p class="eyebrow eyebrow-mint reveal">06 / Values</p>
+        <h2 class="display display-mint scrub-title" id="values-title">Values that<br>guide our path</h2>
+        <p class="section-intro reveal">Four rules we plan by, on every terrain and every budget.</p>
+      </div>
+      <div class="values-grid">
+        <article class="value-card reveal" data-speed="0.04" data-rotate="-3">
+          <img src="assets/decor-table.jpg" alt="Temporary stock image of an event table">
+          <h3>One integrated plan</h3>
+          <p>Venue, food, music and decor speaking together — one team, one timeline.</p>
+        </article>
+        <article class="value-card reveal" data-speed="-0.03" data-rotate="3">
+          <img src="assets/festival.jpg" alt="Temporary stock image of a festival crowd">
+          <h3>Exploration + craft</h3>
+          <p>New ideas for every event, executed with checklist precision.</p>
+        </article>
+        <article class="value-card reveal" data-speed="0.05" data-rotate="-2">
+          <img src="assets/birthday.jpg" alt="Temporary stock image of a birthday celebration">
+          <h3>Human + transparent</h3>
+          <p>Written estimates, confirmed vendors, no surprise costs on the day.</p>
+        </article>
+        <article class="value-card reveal" data-speed="-0.04" data-rotate="4">
+          <img src="assets/wedding-table.jpg" alt="Temporary stock image of a wedding reception table">
+          <h3>Our field of inspiration</h3>
+          <p>Music, food, celebration and the people who gather around them.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ ENQUIRY ============ -->
+    <section class="section section-dark enquiry" id="enquire" data-hud="ENQUIRE" aria-labelledby="enquire-title">
+      <div class="enquiry-bg" aria-hidden="true">
+        <img src="assets/festival.jpg" alt="">
+        <div class="enquiry-shade"></div>
+      </div>
+      <div class="enquiry-inner">
+        <div class="section-head section-head-dark">
+          <p class="eyebrow eyebrow-mint reveal">07 / Enquire</p>
+          <h2 class="display display-mint scrub-title" id="enquire-title">Start<br>the route</h2>
+          <p class="section-intro reveal">
+            Tell us about the day. We reply with next steps and a first estimate.
+          </p>
+        </div>
+
+        <form class="enquiry-form reveal" id="enquiryForm" novalidate>
+          <div class="form-grid">
+            <label>
+              <span>Your name *</span>
+              <input name="name" type="text" autocomplete="name" required placeholder="Full name">
+            </label>
+            <label>
+              <span>Phone / WhatsApp *</span>
+              <input name="contact" type="tel" autocomplete="tel" required placeholder="+91 ...">
+            </label>
+            <label>
+              <span>Event type *</span>
+              <select name="eventType" id="eventType" required>
+                <option value="">Choose one</option>
+                <option>Wedding</option>
+                <option>Birthday</option>
+                <option>Corporate event</option>
+                <option>College fest / private party</option>
+                <option>Something else</option>
+              </select>
+            </label>
+            <label>
+              <span>Event date</span>
+              <input name="date" type="date">
+            </label>
+            <label>
+              <span>City / venue</span>
+              <input name="city" type="text" placeholder="City or venue name">
+            </label>
+            <label>
+              <span>Expected guests</span>
+              <input name="guests" type="number" min="1" inputmode="numeric" placeholder="e.g. 150">
+            </label>
+            <label>
+              <span>Budget range</span>
+              <select name="budget">
+                <option value="">Not sure yet</option>
+                <option>Under ₹50,000</option>
+                <option>₹50,000 – ₹1,50,000</option>
+                <option>₹1,50,000 – ₹5,00,000</option>
+                <option>Above ₹5,00,000</option>
+              </select>
+            </label>
+            <label class="form-wide">
+              <span>Tell us about the day</span>
+              <textarea name="message" rows="4" placeholder="Theme, must-haves, anything you already booked..."></textarea>
+            </label>
+          </div>
+
+          <p class="form-error" id="formError" role="alert" hidden></p>
+
+          <div class="form-actions">
+            <button class="button button-mint" type="submit">Send enquiry ↗</button>
+            <p class="form-note">No spam. One reply with next steps.</p>
+          </div>
+
+          <div class="form-success" id="formSuccess" hidden tabindex="-1">
+            <h3>Enquiry ready ✓</h3>
+            <p id="successText"></p>
+            <button class="button button-small" type="button" id="copyEnquiry">Copy enquiry</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="footer-display" href="#top">EVENT STUDIO</a>
+    <div class="footer-row">
+      <p>Event management — first season now booking.</p>
+      <nav aria-label="Footer navigation">
+        <a href="#services">Services</a>
+        <a href="#process">Process</a>
+        <a href="#enquire">Enquire</a>
+        <a href="#top">Back to top ↑</a>
+      </nav>
+      <p>© <span id="year"></span> Event Studio</p>
+    </div>
+    <p class="footer-credit">Temporary images: Pexels stock (see assets/CREDITS.md) — replace with your own before launch.</p>
+  </footer>
+
+  <div class="dive-overlay" id="diveOverlay" aria-hidden="true"><span id="diveLabel">Enter</span></div>
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Photo zoom">
+    <button class="lightbox-close" id="lightboxClose" type="button">Close ✕</button>
+    <figure>
+      <img id="lightboxImg" src="" alt="">
+      <figcaption><span id="lightboxCaption"></span><span>Temporary image</span></figcaption>
+    </figure>
+  </div>
+
+
+  <nav class="chapter-index" aria-label="Chapter index">
+    <button type="button" data-goto="top" data-name="Start" data-dive="#top" data-dive-label="Start"><span>Start</span></button>
+    <button type="button" data-goto="services" data-name="Services" data-dive="#services" data-dive-label="Services"><span>Services</span></button>
+    <button type="button" data-goto="process" data-name="Process" data-dive="#process" data-dive-label="Process"><span>Process</span></button>
+    <button type="button" data-goto="field-notes" data-name="Field notes" data-dive="#field-notes" data-dive-label="Field notes"><span>Field notes</span></button>
+    <button type="button" data-goto="about" data-name="About" data-dive="#about" data-dive-label="About"><span>About</span></button>
+    <button type="button" data-goto="who-we-are" data-name="Who we are" data-dive="#who-we-are" data-dive-label="Who we are"><span>Who we are</span></button>
+    <button type="button" data-goto="values" data-name="Values" data-dive="#values" data-dive-label="Values"><span>Values</span></button>
+    <button type="button" data-goto="enquire" data-name="Enquire" data-dive="#enquire" data-dive-label="Enquire"><span>Enquire</span></button>
+  </nav>
+  <button class="next-chapter" id="nextChapter" type="button" data-dive="#services" data-dive-label="Services" aria-label="Go to next chapter">
+    <span class="next-chapter-label">Next</span>
+    <span class="next-chapter-name" id="nextChapterName">Services</span>
+    <span class="next-chapter-arrow" aria-hidden="true">&#8595;</span>
+  </button>
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true"><span id="cursorLabel"></span></div>
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+  <script>
+  // Event Studio — scroll-scrubbed motion engine (vanilla, no libraries).
+  // The page is a terrain: scrolling moves a camera that zooms, pans and
+  // dives through sections. Everything is driven by one lerped scroll value
+  // so motion stays smooth like a camera, not a jumpy page.
+  //
+  // TODO before launch:
+  // 1. Replace placeholder brand name "Event Studio" in this file.
+  // 2. Connect the enquiry form to real email / WhatsApp / form service.
+  // 3. Replace temporary Pexels images in assets/ with your own photos.
+  (function () {
+    "use strict";
+    var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var clamp = function (v, a, b) { return Math.min(b, Math.max(a, v)); };
+    var lerp = function (a, b, t) { return a + (b - a) * t; };
+    var map = function (v, a, b, c, d) { return c + (d - c) * clamp((v - a) / (b - a), 0, 1); };
+
+    var year = document.getElementById("year");
+    if (year) year.textContent = String(new Date().getFullYear());
+
+    /* ---------- Persistent topographic terrain (pre-rendered, fast) ----------
+       v3 performance fix: the terrain is drawn ONCE to an offscreen canvas.
+       Each frame only transforms that image (zoom/pan/rotate), so scrolling
+       stays responsive instead of redrawing hundreds of contour paths. */
+    var canvas = document.getElementById("terrainCanvas");
+    var ctx = canvas ? canvas.getContext("2d") : null;
+    var W = 0, H = 0;
+    var terrainBase = document.createElement("canvas");
+    function hill(x, y, s) {
+      return Math.sin(x * 0.008 * s + y * 0.005) * 46
+           + Math.sin(x * 0.003 - y * 0.009 * s) * 70
+           + Math.cos((x + y) * 0.004 * s) * 34;
+    }
+    function renderTerrainBase() {
+      var BW = 2200, BH = 1500;
+      terrainBase.width = BW; terrainBase.height = BH;
+      var b = terrainBase.getContext("2d");
+      b.fillStyle = "#dde2e4"; b.fillRect(0, 0, BW, BH);
+      var peaks = [[1500, 480, 1], [520, 980, 0.75], [1780, 1080, 0.85],
+                   [820, 260, 0.6], [1980, 300, 0.55], [300, 420, 0.65]];
+      peaks.forEach(function (peak, pi) {
+        for (var r = 36; r < 640; r += 44) {
+          b.beginPath();
+          for (var a = 0; a <= Math.PI * 2 + 0.1; a += 0.16) {
+            var rr = r + hill(Math.cos(a) * r + pi * 300, Math.sin(a) * r, peak[2]) * 0.55;
+            var x = peak[0] + Math.cos(a) * rr * 1.25;
+            var y = peak[1] + Math.sin(a) * rr * 0.78;
+            if (a === 0) b.moveTo(x, y); else b.lineTo(x, y);
+          }
+          b.closePath();
+          b.strokeStyle = r % 132 === 36 ? "rgba(45,51,41,0.5)" : "rgba(132,144,127,0.45)";
+          b.lineWidth = r % 132 === 36 ? 1.8 : 1.2;
+          b.stroke();
+        }
+        b.beginPath(); b.arc(peak[0], peak[1], 7, 0, Math.PI * 2);
+        b.fillStyle = "#e2ffcc"; b.fill();
+        b.strokeStyle = "#161b13"; b.lineWidth = 2.5; b.stroke();
+      });
+      b.beginPath();
+      var trail = [[80, 1320], [620, 820], [1080, 1020], [1500, 480], [2050, 760]];
+      trail.forEach(function (pt, i) {
+        if (i === 0) b.moveTo(pt[0], pt[1]);
+        else { var p = trail[i - 1]; b.quadraticCurveTo(p[0] + 180, p[1] - 120, pt[0], pt[1]); }
+      });
+      b.strokeStyle = "rgba(22,27,19,0.75)"; b.lineWidth = 3;
+      b.setLineDash([14, 14]); b.stroke(); b.setLineDash([]);
+    }
+    renderTerrainBase();
+    function sizeCanvas() {
+      if (!canvas) return;
+      W = window.innerWidth; H = window.innerHeight;
+      canvas.width = W; canvas.height = H; // DPR 1: terrain is soft background
+      canvas.style.width = W + "px"; canvas.style.height = H + "px";
+    }
+    sizeCanvas();
+    window.addEventListener("resize", sizeCanvas);
+    var lastTerrainProgress = -1;
+    function drawTerrain(progress) {
+      if (!ctx || Math.abs(progress - lastTerrainProgress) < 0.0004) return;
+      lastTerrainProgress = progress;
+      ctx.fillStyle = "#dde2e4"; ctx.fillRect(0, 0, W, H);
+      var zoom = 1.15 + Math.sin(progress * Math.PI * 3.2) * 0.45 + progress * 0.75;
+      var panX = Math.sin(progress * Math.PI * 2.1) * W * 0.18;
+      var panY = Math.cos(progress * Math.PI * 1.7) * H * 0.16;
+      var bw = Math.max(W, H * 1.47) * 1.25, bh = bw * (1500 / 2200);
+      ctx.save();
+      ctx.translate(W / 2 + panX, H / 2 + panY);
+      ctx.rotate(Math.sin(progress * Math.PI * 2) * 0.045);
+      ctx.scale(zoom, zoom);
+      ctx.drawImage(terrainBase, -bw / 2, -bh / 2, bw, bh);
+      ctx.restore();
+    }
+
+    /* ---------- Element references ---------- */
+    var progressBar = document.getElementById("scrollProgress");
+    var hudSection = document.getElementById("hudSection");
+    var hudElevation = document.getElementById("hudElevation");
+    var hudCoords = document.getElementById("hudCoords");
+    var hudDots = Array.prototype.slice.call(document.querySelectorAll(".hud-dot"));
+    var heroScroll = document.getElementById("heroScroll");
+    var zoomGate = document.getElementById("zoomGate");
+    var process = document.getElementById("process");
+    var routeTrack = document.getElementById("routeTrack");
+    var trailPath = document.getElementById("trailPath");
+    var trailDot = document.getElementById("trailDot");
+    var processBar = document.getElementById("processBar");
+    var marqueeTrack = document.getElementById("marqueeTrack");
+    var scrubTitles = Array.prototype.slice.call(document.querySelectorAll(".scrub-title"));
+    var parallaxItems = Array.prototype.slice.call(document.querySelectorAll("[data-speed]"));
+    var serviceMedia = Array.prototype.slice.call(document.querySelectorAll(".service-media img"));
+    var scrubWordsEl = document.getElementById("scrubWords");
+    var scrubWordSpans = [];
+    if (scrubWordsEl) {
+      scrubWordsEl.innerHTML = scrubWordsEl.textContent.trim().split(/\s+/)
+        .map(function (w) { return "<span>" + w + "</span>"; }).join(" ");
+      scrubWordSpans = Array.prototype.slice.call(scrubWordsEl.querySelectorAll("span"));
+    }
+    var hudSections = Array.prototype.slice.call(document.querySelectorAll("[data-hud]"));
+
+    function sectionProgress(el) {
+      if (!el) return 0;
+      var rect = el.getBoundingClientRect();
+      var total = el.offsetHeight - window.innerHeight;
+      if (total <= 0) return rect.top < 0 ? 1 : 0;
+      return clamp(-rect.top / total, 0, 1);
+    }
+    function viewProgress(el) {
+      var rect = el.getBoundingClientRect();
+      return clamp((window.innerHeight - rect.top) / (window.innerHeight + rect.height), 0, 1);
+    }
+
+    var currentScroll = window.scrollY;
+    var marqueeX = 0;
+    var lastTime = performance.now();
+
+    function frame(now) {
+      var dt = Math.min(50, now - lastTime); lastTime = now;
+      var target = window.scrollY;
+      // Lerped scroll = camera feel. Reduced motion: snap straight there.
+      currentScroll = reduceMotion ? target : lerp(currentScroll, target, 0.38);
+      if (Math.abs(target - currentScroll) < 0.05) currentScroll = target;
+      var velocity = target - currentScroll;
+
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      var progress = max > 0 ? clamp(currentScroll / max, 0, 1) : 0;
+
+      drawTerrain(progress);
+      if (progressBar) progressBar.style.width = (progress * 100) + "%";
+      if (hudElevation) hudElevation.textContent = "ELEV " + String(Math.round(progress * 840)).padStart(3, "0") + "M";
+      if (hudCoords) {
+        hudCoords.textContent = (13.0827 + progress * 0.42).toFixed(4) + "° N / " +
+          (80.2707 + Math.sin(progress * 6) * 0.18).toFixed(4) + "° E";
+      }
+
+      // HUD active section
+      var activeIndex = 0, activeName = "BASE CAMP";
+      hudSections.forEach(function (sec, i) {
+        var rect = sec.getBoundingClientRect();
+        if (rect.top < window.innerHeight * 0.55 && rect.bottom > window.innerHeight * 0.35) {
+          activeIndex = i + 1; activeName = sec.getAttribute("data-hud");
+        }
+      });
+      if (hudSection) hudSection.textContent = activeName;
+      hudDots.forEach(function (dot, i) { dot.classList.toggle("is-active", i === activeIndex); });
+
+      /* Hero pinned dive */
+      if (heroScroll) {
+        var hp = sectionProgress(heroScroll);
+        heroScroll.style.setProperty("--hp", hp.toFixed(4));
+      }
+      /* Zoom gate expansion */
+      if (zoomGate) {
+        zoomGate.style.setProperty("--zp", sectionProgress(zoomGate).toFixed(4));
+      }
+      /* Process horizontal trail */
+      if (process && routeTrack) {
+        var pp = sectionProgress(process);
+        var travel = Math.max(0, routeTrack.scrollWidth - window.innerWidth + 80);
+        routeTrack.style.transform = "translateX(" + (-travel * pp) + "px)";
+        if (processBar) processBar.style.width = (pp * 100) + "%";
+        if (trailPath && trailDot && trailPath.getTotalLength) {
+          var len = trailPath.getTotalLength();
+          var pt = trailPath.getPointAtLength(len * pp);
+          trailDot.setAttribute("cx", pt.x); trailDot.setAttribute("cy", pt.y);
+        }
+      }
+      /* Marquee speeds up / skews with scroll velocity */
+      if (marqueeTrack && !reduceMotion) {
+        marqueeX -= (0.045 + Math.abs(velocity) * 0.012) * dt;
+        var half = marqueeTrack.scrollWidth / 2;
+        if (half > 0 && -marqueeX >= half) marqueeX += half;
+        marqueeTrack.style.transform = "translateX(" + marqueeX + "px) skewX(" +
+          clamp(velocity * -0.04, -6, 6) + "deg)";
+      }
+      /* Display titles zoom in/out as they pass through the viewport */
+      scrubTitles.forEach(function (title) {
+        var p = viewProgress(title);
+        var scale = 0.82 + Math.sin(p * Math.PI) * 0.30;
+        var y = (0.5 - p) * 90;
+        title.style.transform = "translateY(" + y + "px) scale(" + scale + ")";
+      });
+      /* Parallax cards/photos at different depths + rotation */
+      parallaxItems.forEach(function (item) {
+        var rect = item.getBoundingClientRect();
+        if (rect.bottom < -200 || rect.top > window.innerHeight + 200) return;
+        var speed = parseFloat(item.getAttribute("data-speed") || "0");
+        var rotate = parseFloat(item.getAttribute("data-rotate") || "0");
+        var offset = (rect.top + rect.height / 2 - window.innerHeight / 2) * speed;
+        var p = viewProgress(item);
+        var scale = 0.94 + Math.sin(p * Math.PI) * 0.10;
+        item.style.transform = "translateY(" + offset + "px) rotate(" +
+          (rotate + (p - 0.5) * rotate * 0.9) + "deg) scale(" + scale + ")";
+      });
+      /* Service images zoom inside their frames while scrolling */
+      serviceMedia.forEach(function (img) {
+        var p = viewProgress(img);
+        img.style.transform = "scale(" + (1.28 - p * 0.28) + ") translateY(" + ((p - 0.5) * -26) + "px)";
+      });
+      /* About words light up one by one */
+      if (scrubWordSpans.length) {
+        var wp = viewProgress(scrubWordsEl);
+        var lit = Math.floor(map(wp, 0.18, 0.82, 0, scrubWordSpans.length));
+        scrubWordSpans.forEach(function (span, i) {
+          span.classList.toggle("is-lit", i < lit);
+        });
+      }
+
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+
+    /* ---------- Reveal-on-enter for copy blocks ---------- */
+    var revealItems = document.querySelectorAll(".reveal");
+    if ("IntersectionObserver" in window && !reduceMotion) {
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+      revealItems.forEach(function (item) { observer.observe(item); });
+    } else {
+      revealItems.forEach(function (item) { item.classList.add("is-visible"); });
+    }
+
+    /* ---------- Click dive + click-to-zoom (reference hotspots) ---------- */
+    var diveOverlay = document.getElementById("diveOverlay");
+    var diveLabel = document.getElementById("diveLabel");
+    document.querySelectorAll("[data-dive]").forEach(function (btn) {
+      btn.addEventListener("click", function (event) {
+        var target = document.querySelector(btn.getAttribute("data-dive"));
+        if (!target) return;
+        if (reduceMotion || !diveOverlay) { target.scrollIntoView(); return; }
+        diveLabel.textContent = btn.getAttribute("data-dive-label") || "Enter";
+        diveOverlay.style.setProperty("--dive-x", event.clientX + "px");
+        diveOverlay.style.setProperty("--dive-y", event.clientY + "px");
+        diveOverlay.classList.add("is-diving");
+        setTimeout(function () {
+          target.scrollIntoView({ behavior: "instant", block: "start" });
+          currentScroll = window.scrollY;
+          setTimeout(function () { diveOverlay.classList.remove("is-diving"); }, 180);
+        }, 640);
+      });
+    });
+
+    var lightbox = document.getElementById("lightbox");
+    var lightboxImg = document.getElementById("lightboxImg");
+    var lightboxCaption = document.getElementById("lightboxCaption");
+    var lightboxClose = document.getElementById("lightboxClose");
+    function closeLightbox() { if (lightbox) lightbox.hidden = true; }
+    document.querySelectorAll(".photo-card, .about-photo, .team-photo").forEach(function (card) {
+      card.setAttribute("tabindex", "0");
+      card.setAttribute("role", "button");
+      card.setAttribute("aria-label", "Click to zoom photo");
+      function open() {
+        var img = card.querySelector("img");
+        if (!img || !lightbox) return;
+        lightboxImg.src = img.src; lightboxImg.alt = img.alt;
+        var cap = card.querySelector("figcaption span, figcaption");
+        lightboxCaption.textContent = cap ? cap.textContent.trim() : "Photo";
+        lightbox.hidden = false;
+        if (lightboxClose) lightboxClose.focus();
+      }
+      card.addEventListener("click", open);
+      card.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); }
+      });
+    });
+    if (lightboxClose) lightboxClose.addEventListener("click", closeLightbox);
+    if (lightbox) lightbox.addEventListener("click", function (e) {
+      if (e.target === lightbox) closeLightbox();
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") closeLightbox();
+    });
+    // Whole service card click goes to enquiry with type preselected
+    document.querySelectorAll(".service-card").forEach(function (card) {
+      card.addEventListener("click", function (e) {
+        if (e.target.closest("a")) return;
+        var link = card.querySelector("[data-event-type]");
+        if (link) link.click();
+        var target = document.getElementById("enquire");
+        if (target) target.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
+      });
+    });
+
+    /* ---------- Enquiry form ---------- */
+    var eventType = document.getElementById("eventType");
+    document.querySelectorAll("[data-event-type]").forEach(function (link) {
+      link.addEventListener("click", function () {
+        if (eventType) eventType.value = link.getAttribute("data-event-type");
+      });
+    });
+
+    var form = document.getElementById("enquiryForm");
+    var errorBox = document.getElementById("formError");
+    var successBox = document.getElementById("formSuccess");
+    var successText = document.getElementById("successText");
+    var copyButton = document.getElementById("copyEnquiry");
+    var lastSummary = "";
+
+    if (form) {
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        var data = new FormData(form);
+        var name = String(data.get("name") || "").trim();
+        var contact = String(data.get("contact") || "").trim();
+        var type = String(data.get("eventType") || "").trim();
+        if (!name || !contact || !type) {
+          errorBox.hidden = false;
+          errorBox.textContent = "Please add your name, phone/WhatsApp and event type.";
+          successBox.hidden = true;
+          return;
+        }
+        errorBox.hidden = true;
+        var lines = ["New event enquiry", "Name: " + name,
+          "Phone/WhatsApp: " + contact, "Event type: " + type];
+        [["date", "Date"], ["city", "City/venue"], ["guests", "Guests"],
+         ["budget", "Budget"], ["message", "About the day"]].forEach(function (pair) {
+          var value = String(data.get(pair[0]) || "").trim();
+          if (value) lines.push(pair[1] + ": " + value);
+        });
+        lastSummary = lines.join("\n");
+        successText.textContent = "Thanks, " + name + ". Your " + type.toLowerCase() +
+          " enquiry is ready. Connect your email/WhatsApp in index.html before launch, " +
+          "or copy the enquiry below and send it to us.";
+        successBox.hidden = false;
+        successBox.focus();
+      });
+    }
+    if (copyButton) {
+      copyButton.addEventListener("click", function () {
+        if (!lastSummary) return;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(lastSummary).then(
+            function () { copyButton.textContent = "Copied ✓"; },
+            function () { copyButton.textContent = "Copy failed — copy manually"; });
+        } else {
+          copyButton.textContent = "Copy not supported in this browser";
+        }
+      });
+    }
+  })();
+
+    /* Designer layer: chapter sync, idle cue, cursor, magnetic, tilt */
+    var chapters = Array.prototype.slice.call(document.querySelectorAll(".chapter-index button"));
+    var nextBtn = document.getElementById("nextChapter");
+    var nextName = document.getElementById("nextChapterName");
+    function syncChapters() {
+      var y = window.scrollY + window.innerHeight * 0.45, idx = 0;
+      chapters.forEach(function (btn, i) {
+        var el = document.getElementById(btn.dataset.goto);
+        if (el && el.offsetTop <= y) idx = i;
+      });
+      chapters.forEach(function (btn, i) { btn.classList.toggle("is-active", i === idx); });
+      var last = idx >= chapters.length - 1;
+      var next = last ? chapters[0] : chapters[idx + 1];
+      if (nextName) nextName.textContent = last ? "Back to start" : next.dataset.name;
+      if (nextBtn) {
+        nextBtn.setAttribute("data-dive", "#" + next.dataset.goto);
+        nextBtn.setAttribute("data-dive-label", last ? "Start" : next.dataset.name);
+      }
+    }
+    window.addEventListener("scroll", syncChapters, { passive: true });
+    syncChapters();
+    var idleTimer = null;
+    function armIdle() {
+      clearTimeout(idleTimer);
+      if (nextBtn) nextBtn.classList.remove("is-idle");
+      idleTimer = setTimeout(function () { if (nextBtn) nextBtn.classList.add("is-idle"); }, 4500);
+    }
+    ["scroll", "pointerdown", "keydown"].forEach(function (ev) {
+      window.addEventListener(ev, armIdle, { passive: true });
+    });
+    armIdle();
+
+    var finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    if (finePointer && !reduceMotion) {
+      var ring = document.getElementById("cursorRing");
+      var dot = document.getElementById("cursorDot");
+      var label = document.getElementById("cursorLabel");
+      var mx = -100, my = -100, rx = -100, ry = -100;
+      document.addEventListener("pointermove", function (e) { mx = e.clientX; my = e.clientY; });
+      (function cursorLoop() {
+        rx += (mx - rx) * 0.16; ry += (my - ry) * 0.16;
+        if (ring) ring.style.transform = "translate(" + rx + "px," + ry + "px) translate(-50%,-50%)";
+        if (dot) dot.style.transform = "translate(" + mx + "px," + my + "px) translate(-50%,-50%)";
+        requestAnimationFrame(cursorLoop);
+      })();
+      function bindCursor(selector, text) {
+        document.querySelectorAll(selector).forEach(function (el) {
+          el.addEventListener("pointerenter", function () {
+            if (ring) ring.classList.add("is-grown");
+            if (label) label.textContent = text;
+          });
+          el.addEventListener("pointerleave", function () {
+            if (ring) ring.classList.remove("is-grown");
+            if (label) label.textContent = "";
+          });
+        });
+      }
+      bindCursor(".photo-card, .team-photo, .about-photo", "View");
+      bindCursor(".service-card", "Book");
+      bindCursor(".hotspot, .chapter-index button, .next-chapter, .site-nav a", "Go");
+      bindCursor(".button", "Open");
+      document.querySelectorAll(".button, .hotspot").forEach(function (el) {
+        el.addEventListener("pointermove", function (e) {
+          var r = el.getBoundingClientRect();
+          var dx = e.clientX - (r.left + r.width / 2);
+          var dy = e.clientY - (r.top + r.height / 2);
+          el.style.translate = (dx * 0.18) + "px " + (dy * 0.28) + "px";
+        });
+        el.addEventListener("pointerleave", function () { el.style.translate = "0px 0px"; });
+      });
+      document.querySelectorAll(".service-card, .team-card, .value-card").forEach(function (card) {
+        card.addEventListener("pointermove", function (e) {
+          var r = card.getBoundingClientRect();
+          var px = (e.clientX - r.left) / r.width - 0.5;
+          var py = (e.clientY - r.top) / r.height - 0.5;
+          card.style.setProperty("--tilt-x", (-py * 5) + "deg");
+          card.style.setProperty("--tilt-y", (px * 6) + "deg");
+        });
+        card.addEventListener("pointerleave", function () {
+          card.style.setProperty("--tilt-x", "0deg");
+          card.style.setProperty("--tilt-y", "0deg");
+        });
+      });
+    }
+  </script>
+</body>
+</html>

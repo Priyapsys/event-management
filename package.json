@@ -1,0 +1,8 @@
+{
+  "name": "event-management-website",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "node -e \"const fs=require('fs'),p=require('path');fs.rmSync('dist',{recursive:true,force:true});fs.mkdirSync('dist/assets',{recursive:true});['index.html','styles.css'].forEach(f=>fs.copyFileSync(f,p.join('dist',f)));for(const f of fs.readdirSync('assets'))if(!f.endsWith('.md'))fs.copyFileSync(p.join('assets',f),p.join('dist/assets',f));console.log('Built dist/ for Netlify');\""
+  }
+}
