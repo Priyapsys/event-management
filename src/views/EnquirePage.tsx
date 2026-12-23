@@ -1,14 +1,15 @@
+"use client";
+
 import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useSearchParams } from "next/navigation";
 import { Footer } from "../components/Footer";
+import { useSite } from "../components/SiteShell";
 import { BUDGET_OPTIONS, EVENT_TYPE_OPTIONS } from "../data/siteData";
 import type { EnquiryFormState } from "../types";
 
-interface EnquirePageProps {
-  search: string;
-  onNavigate: (to: string) => void;
-}
-
-export function EnquirePage({ search, onNavigate }: EnquirePageProps) {
+export function EnquirePage() {
+  const { navigate } = useSite();
+  const searchParams = useSearchParams();
   const [formState, setFormState] = useState<EnquiryFormState>({
     name: "",
     contact: "",
@@ -25,12 +26,11 @@ export function EnquirePage({ search, onNavigate }: EnquirePageProps) {
   const textareaRef = useRef<HTMLTextAreaElement>(null);
 
   useEffect(() => {
-    const params = new URLSearchParams(search);
-    const wanted = params.get("service");
+    const wanted = searchParams?.get("service");
     if (wanted && EVENT_TYPE_OPTIONS.includes(wanted)) {
       setFormState((prev) => ({ ...prev, eventType: wanted }));
     }
-  }, [search]);
+  }, [searchParams]);
 
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -228,7 +228,7 @@ export function EnquirePage({ search, onNavigate }: EnquirePageProps) {
         </form>
       </section>
 
-      <Footer onNavigate={onNavigate} />
+      <Footer onNavigate={navigate} />
     </main>
   );
 }

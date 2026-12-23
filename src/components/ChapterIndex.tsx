@@ -1,3 +1,5 @@
+"use client";
+
 import type { ChapterId } from "../types";
 
 interface ChapterIndexProps {

@@ -1,3 +1,5 @@
+"use client";
+
 interface FooterProps {
   onNavigate: (to: string) => void;
 }

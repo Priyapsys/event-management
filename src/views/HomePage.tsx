@@ -1,23 +1,22 @@
+"use client";
+
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ChapterIndex } from "../components/ChapterIndex";
 import { Footer } from "../components/Footer";
 import { Lightbox } from "../components/Lightbox";
+import { useSite } from "../components/SiteShell";
+import { TopoTerrainCanvas } from "../components/TopoTerrainCanvas";
 import { FIELD_NOTES_PHOTOS, ROUTE_STEPS, SERVICES } from "../data/siteData";
 import type { ChapterId } from "../types";
 
-interface HomePageProps {
-  currentChapter: ChapterId;
-  onNavigate: (to: string) => void;
-  onModalChange: (isOpen: boolean) => void;
-}
+gsap.registerPlugin(ScrollTrigger);
 
 const CHAPTERS: ChapterId[] = ["top", "services", "process"];
 
-export function HomePage({
-  currentChapter,
-  onNavigate,
-  onModalChange,
-}: HomePageProps) {
+export function HomePage() {
+  const { currentChapter, navigate, setModalOpen } = useSite();
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const lastFocusedCardRef = useRef<HTMLElement | null>(null);
 
@@ -38,115 +37,122 @@ export function HomePage({
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduceMotion) return;
 
-    const heroEl = heroRef.current;
-    const zoomGateEl = zoomGateRef.current;
-    const processEl = processSectionRef.current;
-    const trailPath = trailPathRef.current;
-    const trailLength = trailPath ? trailPath.getTotalLength() : 0;
-
-    let heroVisible = true;
-    let zoomVisible = false;
-    let processVisible = false;
-    let ticking = false;
-    const visibleScrubs = new Set<Element>();
-
-    const scrubTitles = Array.from(document.querySelectorAll(".scrub"));
-
-    const visObserver = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.target === heroEl) heroVisible = entry.isIntersecting;
-          else if (entry.target === zoomGateEl) zoomVisible = entry.isIntersecting;
-          else if (entry.target === processEl) processVisible = entry.isIntersecting;
-          else if (entry.isIntersecting) visibleScrubs.add(entry.target);
-          else visibleScrubs.delete(entry.target);
-        }
-      },
-      { rootMargin: "20% 0px" }
-    );
-
-    if (heroEl) visObserver.observe(heroEl);
-    if (zoomGateEl) visObserver.observe(zoomGateEl);
-    if (processEl) visObserver.observe(processEl);
-    scrubTitles.forEach((t) => visObserver.observe(t));
-
-    const onScroll = () => {
-      if (ticking) return;
-      ticking = true;
-      requestAnimationFrame(() => {
-        ticking = false;
-        const vh = window.innerHeight;
-        const y = window.scrollY;
-
-        if (heroVisible && heroMediaRef.current && heroTitleRef.current) {
-          heroMediaRef.current.style.transform = `translateY(${y * 0.28}px) scale(1.08)`;
-          heroTitleRef.current.style.transform = `translateY(${y * -0.12}px)`;
-        }
-
-        if (
-          zoomVisible &&
-          zoomGateEl &&
-          zoomFrameRef.current &&
-          zoomImgRef.current &&
-          zoomWordRef.current
-        ) {
-          const rect = zoomGateEl.getBoundingClientRect();
-          const total = zoomGateEl.offsetHeight - vh;
-          const progress = total > 0 ? Math.min(1, Math.max(0, -rect.top / total)) : 0;
-          const inset = 16 * (1 - progress);
-          zoomFrameRef.current.style.clipPath = `inset(${inset}% ${inset * 1.4}% ${inset}% ${inset * 1.4}%)`;
-          zoomImgRef.current.style.transform = `scale(${1.25 - progress * 0.25})`;
-          zoomWordRef.current.style.opacity = String(1 - progress * 1.4);
-          zoomWordRef.current.style.transform = `translateY(${progress * -60}px)`;
-        }
-
-        if (
-          processVisible &&
-          processEl &&
-          routeTrackRef.current &&
-          processBarRef.current &&
-          trailPath &&
-          trailDotRef.current
-        ) {
-          const pRect = processEl.getBoundingClientRect();
-          const pTotal = processEl.offsetHeight - vh;
-          const pp = pTotal > 0 ? Math.min(1, Math.max(0, -pRect.top / pTotal)) : 0;
-          const travel = Math.max(0, routeTrackRef.current.scrollWidth - window.innerWidth + 80);
-          routeTrackRef.current.style.transform = `translateX(${-travel * pp}px)`;
-          processBarRef.current.style.width = `${pp * 100}%`;
-          const pt = trailPath.getPointAtLength(trailLength * pp);
-          trailDotRef.current.setAttribute("cx", String(pt.x));
-          trailDotRef.current.setAttribute("cy", String(pt.y));
-        }
-
-        visibleScrubs.forEach((title) => {
-          const r = title.getBoundingClientRect();
-          const p = (vh - r.top) / (vh + r.height);
-          (title as HTMLElement).style.transform = `translateX(${(p - 0.5) * -36}px)`;
+    const ctx = gsap.context(() => {
+      if (heroRef.current && heroMediaRef.current && heroTitleRef.current) {
+        gsap.to(heroMediaRef.current, {
+          y: () => window.innerHeight * 0.28,
+          scale: 1.08,
+          ease: "none",
+          scrollTrigger: {
+            trigger: heroRef.current,
+            start: "top top",
+            end: "bottom top",
+            scrub: true,
+          },
         });
+        gsap.to(heroTitleRef.current, {
+          y: () => window.innerHeight * -0.12,
+          ease: "none",
+          scrollTrigger: {
+            trigger: heroRef.current,
+            start: "top top",
+            end: "bottom top",
+            scrub: true,
+          },
+        });
+      }
+
+      if (zoomGateRef.current && zoomFrameRef.current && zoomImgRef.current && zoomWordRef.current) {
+        ScrollTrigger.create({
+          trigger: zoomGateRef.current,
+          start: "top top",
+          end: "bottom bottom",
+          scrub: true,
+          onUpdate: (self) => {
+            const progress = self.progress;
+            const inset = 16 * (1 - progress);
+            if (zoomFrameRef.current) {
+              zoomFrameRef.current.style.clipPath = `inset(${inset}% ${inset * 1.4}% ${inset}% ${inset * 1.4}%)`;
+            }
+            if (zoomImgRef.current) {
+              zoomImgRef.current.style.transform = `scale(${1.25 - progress * 0.25})`;
+            }
+            if (zoomWordRef.current) {
+              zoomWordRef.current.style.opacity = String(1 - progress * 1.4);
+              zoomWordRef.current.style.transform = `translateY(${progress * -60}px)`;
+            }
+          },
+        });
+      }
+
+      if (
+        processSectionRef.current &&
+        routeTrackRef.current &&
+        trailPathRef.current &&
+        trailDotRef.current &&
+        processBarRef.current
+      ) {
+        const trailPath = trailPathRef.current;
+        const trailLength = trailPath.getTotalLength();
+
+        ScrollTrigger.create({
+          trigger: processSectionRef.current,
+          start: "top top",
+          end: "bottom bottom",
+          scrub: true,
+          onUpdate: (self) => {
+            const pp = self.progress;
+            if (routeTrackRef.current) {
+              const travel = Math.max(
+                0,
+                routeTrackRef.current.scrollWidth - window.innerWidth + 80
+              );
+              routeTrackRef.current.style.transform = `translateX(${-travel * pp}px)`;
+            }
+            if (processBarRef.current) {
+              processBarRef.current.style.width = `${pp * 100}%`;
+            }
+            if (trailDotRef.current) {
+              const pt = trailPath.getPointAtLength(trailLength * pp);
+              trailDotRef.current.setAttribute("cx", String(pt.x));
+              trailDotRef.current.setAttribute("cy", String(pt.y));
+            }
+          },
+        });
+      }
+
+      gsap.utils.toArray<HTMLElement>(".scrub").forEach((title) => {
+        gsap.fromTo(
+          title,
+          { x: 18 },
+          {
+            x: -18,
+            ease: "none",
+            scrollTrigger: {
+              trigger: title,
+              start: "top bottom",
+              end: "bottom top",
+              scrub: true,
+            },
+          }
+        );
       });
-    };
+    });
 
-    window.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
-
-    return () => {
-      visObserver.disconnect();
-      window.removeEventListener("scroll", onScroll);
-    };
+    return () => ctx.revert();
   }, []);
 
   const openLightbox = (index: number, el: HTMLElement) => {
     lastFocusedCardRef.current = el;
     setLightboxIndex(index);
-    onModalChange(true);
+    setModalOpen(true);
   };
 
   const closeLightbox = useCallback(() => {
     setLightboxIndex(null);
-    onModalChange(false);
+    setModalOpen(false);
     lastFocusedCardRef.current?.focus();
-  }, [onModalChange]);
+  }, [setModalOpen]);
 
   const showPrevPhoto = useCallback(() => {
     setLightboxIndex((prev) =>
@@ -165,16 +171,16 @@ export function HomePage({
 
   const handleNextChapter = () => {
     if (chapterIdx >= CHAPTERS.length - 1) {
-      onNavigate("/about");
+      navigate("/about");
       return;
     }
     const next = CHAPTERS[chapterIdx + 1];
-    onNavigate(next === "top" ? "/#top" : `/#${next}`);
+    navigate(next === "top" ? "/#top" : `/#${next}`);
   };
 
   return (
     <>
-      <ChapterIndex currentChapter={currentChapter} onNavigate={onNavigate} />
+      <ChapterIndex currentChapter={currentChapter} onNavigate={navigate} />
 
       <main id="top">
         {/* ============ HERO ============ */}
@@ -188,6 +194,7 @@ export function HomePage({
               />
             </picture>
           </div>
+          <TopoTerrainCanvas />
           <svg
             className="topo topo-hero"
             viewBox="0 0 1440 900"
@@ -222,7 +229,7 @@ export function HomePage({
             <button
               className="hotspot magnetic"
               style={{ "--x": "16%", "--y": "34%" } as CSSProperties}
-              onClick={() => onNavigate("/#services")}
+              onClick={() => navigate("/#services")}
             >
               <i />
               <span>Weddings</span>
@@ -230,7 +237,7 @@ export function HomePage({
             <button
               className="hotspot magnetic"
               style={{ "--x": "72%", "--y": "26%" } as CSSProperties}
-              onClick={() => onNavigate("/#services")}
+              onClick={() => navigate("/#services")}
             >
               <i />
               <span>Fests</span>
@@ -238,7 +245,7 @@ export function HomePage({
             <button
               className="hotspot magnetic"
               style={{ "--x": "84%", "--y": "52%" } as CSSProperties}
-              onClick={() => onNavigate("/#services")}
+              onClick={() => navigate("/#services")}
             >
               <i />
               <span>Corporate</span>
@@ -261,7 +268,7 @@ export function HomePage({
                 aria-label="Scroll to next section"
                 onClick={(e) => {
                   e.preventDefault();
-                  onNavigate("/#statement");
+                  navigate("/#statement");
                 }}
               >
                 <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
@@ -394,7 +401,7 @@ export function HomePage({
                 <button
                   className="service-row"
                   onClick={() =>
-                    onNavigate(`/enquire?service=${encodeURIComponent(service.serviceParam)}`)
+                    navigate(`/enquire?service=${encodeURIComponent(service.serviceParam)}`)
                   }
                 >
                   <span className="service-no">{service.number}</span>
@@ -496,7 +503,7 @@ export function HomePage({
                       href="/enquire"
                       onClick={(e) => {
                         e.preventDefault();
-                        onNavigate("/enquire");
+                        navigate("/enquire");
                       }}
                     >
                       Start an enquiry ↗
@@ -513,7 +520,7 @@ export function HomePage({
           </div>
         </section>
 
-        <Footer onNavigate={onNavigate} />
+        <Footer onNavigate={navigate} />
       </main>
 
       <Lightbox
@@ -524,8 +531,8 @@ export function HomePage({
         onNext={showNextPhoto}
         onPlanEvent={(service) => {
           setLightboxIndex(null);
-          onModalChange(false);
-          onNavigate(`/enquire?service=${encodeURIComponent(service)}`);
+          setModalOpen(false);
+          navigate(`/enquire?service=${encodeURIComponent(service)}`);
         }}
       />
 

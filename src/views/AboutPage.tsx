@@ -1,12 +1,12 @@
+"use client";
+
 import { useState, type CSSProperties } from "react";
 import { Footer } from "../components/Footer";
+import { useSite } from "../components/SiteShell";
 import { TEAM_MEMBERS, VALUES } from "../data/siteData";
 
-interface AboutPageProps {
-  onNavigate: (to: string) => void;
-}
-
-export function AboutPage({ onNavigate }: AboutPageProps) {
+export function AboutPage() {
+  const { navigate } = useSite();
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   return (
@@ -69,7 +69,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
             trail guides
           </h2>
           <p className="mono-small reveal">
-            Placeholder portraits and names — the real founders' photos go here.
+            Placeholder portraits and names — the real founders&apos; photos go here.
           </p>
         </div>
         <div className="team-grid">
@@ -89,7 +89,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
         </div>
       </section>
 
-      <Footer onNavigate={onNavigate} />
+      <Footer onNavigate={navigate} />
     </main>
   );
 }
