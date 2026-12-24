@@ -255,7 +255,7 @@ export function HomePage() {
           <div className="hero-bottom">
             <p className="caption hero-kicker">We plan the day — you live it</p>
             <h1 className="display hero-title" id="heroTitle" ref={heroTitleRef}>
-              Hawkance
+              <span className="wiggle-text">Hawkance</span>
             </h1>
             <div className="hero-meta">
               <p className="mono-small">

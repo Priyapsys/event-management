@@ -27,7 +27,7 @@ export function Header({
           onNavigate("/#top");
         }}
       >
-        Hawkance
+        <span className="wiggle-text">Hawkance</span>
       </a>
       <p className="header-note">
         Event management
