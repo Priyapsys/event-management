@@ -14,7 +14,7 @@
   --forest:#2d3329;
   --topo:#dde2e4;
   --black:#000;
-  --font-display:'Bebas Neue','Arial Narrow',Impact,sans-serif;
+  --font-display:'Melodrama','Times New Roman',serif;
   --font-mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
   --font-serif:Times,'Times New Roman',serif;
   --section-gap:67px;
@@ -39,12 +39,13 @@ a{color:inherit;text-decoration:none}
 .caption{font-size:11px;line-height:1.2;letter-spacing:.08em;text-transform:uppercase}
 .mono-small{font-size:12px;line-height:1.35;letter-spacing:-.01em;max-width:42ch}
 .display{
-  font-family:var(--font-display);font-weight:400;
-  line-height:.9;letter-spacing:.01em;text-transform:uppercase;
+  font-family:var(--font-display);font-weight:600;
+  line-height:.98;letter-spacing:.01em;text-transform:uppercase;
+  font-feature-settings:"liga" 0,"dlig" 0;
 }
 .display-mint{color:var(--mint)}
 .display-dark{color:var(--forest)}
-.band-head .display,.statement .display{font-size:clamp(64px,11vw,168px);margin:12px 0 24px}
+.band-head .display,.statement .display{font-size:clamp(52px,9vw,140px);margin:12px 0 24px}
 .band-head{margin-bottom:40px}
 .band-head .mono-small{margin-top:16px}
 
@@ -72,8 +73,15 @@ a{color:inherit;text-decoration:none}
 .site-header>*{pointer-events:auto}
 .site-header.on-light{color:var(--forest)}
 .wordmark{
-  font-family:var(--font-display);font-size:40px;line-height:.9;
-  text-transform:uppercase;letter-spacing:.02em;
+  display:inline-flex;align-items:center;gap:10px;
+  font-family:var(--font-display);font-size:34px;font-weight:600;line-height:.9;
+  text-transform:uppercase;letter-spacing:.03em;
+  font-feature-settings:"liga" 0,"dlig" 0;
+}
+.wordmark-logo{
+  width:40px;height:40px;flex:none;
+  border-radius:50%;object-fit:cover;
+  border:none;outline:none;box-shadow:none;
 }
 .wiggle-text{display:inline-block;transform-origin:50% 60%;will-change:transform}
 .wordmark:hover .wiggle-text,
@@ -116,8 +124,9 @@ a{color:inherit;text-decoration:none}
 .trails-list{list-style:none;position:relative}
 .trails-list a{
   display:flex;align-items:baseline;gap:24px;
-  font-family:var(--font-display);font-size:clamp(48px,9vw,110px);
+  font-family:var(--font-display);font-size:clamp(40px,7.5vw,92px);
   line-height:.95;text-transform:uppercase;
+  font-feature-settings:"liga" 0,"dlig" 0;
   padding:6px 0;border-bottom:1px solid rgba(226,255,204,.18);
   transition:padding-left .3s ease,color .3s ease;
 }
@@ -195,7 +204,7 @@ a{color:inherit;text-decoration:none}
 .hero-bottom{position:relative;z-index:3;padding:0 24px 28px}
 .hero-kicker{margin-bottom:8px}
 .hero-title{
-  font-size:clamp(84px,24.5vw,366px);
+  font-size:clamp(64px,17vw,280px);font-weight:600;line-height:.95;letter-spacing:.01em;
   color:var(--mint);white-space:nowrap;
   margin-left:-.04em;will-change:transform;
 }
@@ -208,7 +217,7 @@ a{color:inherit;text-decoration:none}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
 
 /* ---------- Statement ---------- */
-.statement .display{font-size:clamp(72px,14vw,220px)}
+.statement .display{font-size:clamp(56px,11vw,180px)}
 .mint-mark{background:var(--mint);color:var(--carbon);padding:0 .08em}
 .statement-cols{
   display:grid;grid-template-columns:repeat(3,1fr);gap:40px;
@@ -276,7 +285,7 @@ a{color:inherit;text-decoration:none}
 }
 .service-row:hover{background:var(--forest);color:var(--mint);padding-left:28px}
 .service-no{font-size:12px;color:var(--sage)}
-.service-name{font-family:var(--font-display);font-size:clamp(40px,6.5vw,84px);line-height:.9;text-transform:uppercase}
+.service-name{font-family:var(--font-display);font-size:clamp(36px,5.5vw,72px);line-height:.95;text-transform:uppercase;font-feature-settings:"liga" 0,"dlig" 0}
 .service-desc{font-size:12px;text-transform:uppercase;letter-spacing:.06em}
 .service-arrow{font-size:24px;text-align:right;transition:transform .3s ease}
 .service-row:hover .service-arrow{transform:translateX(8px)}
@@ -291,7 +300,7 @@ a{color:inherit;text-decoration:none}
 .zoomgate-frame img{width:100%;height:100%;object-fit:cover;transform:scale(1.25);will-change:transform}
 .zoomgate-word{
   position:relative;z-index:2;text-align:center;color:var(--mint);
-  font-size:clamp(72px,15vw,240px);mix-blend-mode:difference;
+  font-size:clamp(60px,12vw,200px);mix-blend-mode:difference;
   will-change:transform,opacity;
 }
 .zoomgate-note{position:absolute;bottom:28px;left:24px;color:var(--mint);z-index:2}
@@ -308,7 +317,7 @@ a{color:inherit;text-decoration:none}
   gap:24px;align-items:end;
 }
 .process-head .caption{grid-column:1/-1;color:var(--sage)}
-.process-head .display{font-size:clamp(64px,10vw,150px)}
+.process-head .display{font-size:clamp(52px,8.5vw,128px)}
 .trail-svg{width:100%;height:120px;margin-top:8px;overflow:visible;flex:none}
 .route-track{
   list-style:none;margin:auto 0 0;padding:26px 4px 34px;
@@ -333,7 +342,8 @@ a{color:inherit;text-decoration:none}
 }
 .route-step h3{
   margin:0 0 14px;font-family:var(--font-display);font-weight:400;
-  font-size:56px;line-height:.9;text-transform:uppercase;
+  font-size:48px;line-height:.9;text-transform:uppercase;
+  font-feature-settings:"liga" 0,"dlig" 0;
 }
 .route-step p{font-size:13px;line-height:1.45;text-transform:uppercase}
 .step-coord{margin-top:auto;padding-top:28px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
@@ -352,7 +362,7 @@ a{color:inherit;text-decoration:none}
   padding:20px;text-align:left;color:inherit;
 }
 .value-no{font-size:12px;color:var(--sage)}
-.value-name{font-family:var(--font-display);font-size:40px;line-height:.9;text-transform:uppercase}
+.value-name{font-family:var(--font-display);font-size:36px;line-height:.9;text-transform:uppercase;font-feature-settings:"liga" 0,"dlig" 0}
 .value-plus{font-size:24px;text-align:right;transition:transform .3s ease}
 .value-card.is-open .value-plus{transform:rotate(45deg)}
 .value-body{padding:0 20px 24px 100px;font-size:13px;line-height:1.5;max-width:52ch}
@@ -366,7 +376,7 @@ a{color:inherit;text-decoration:none}
 .team-card:hover{transform:rotate(0deg) translateY(-8px)}
 .team-card img{width:100%;aspect-ratio:3/4;object-fit:cover;filter:grayscale(.25)}
 .team-card figcaption{padding:12px 2px;display:flex;flex-direction:column;gap:4px}
-.team-card strong{font-family:var(--font-display);font-size:28px;font-weight:400;letter-spacing:.03em;text-transform:uppercase}
+.team-card strong{font-family:var(--font-display);font-size:28px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;font-feature-settings:"liga" 0,"dlig" 0}
 .team-card span{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--sage)}
 
 /* ---------- Enquiry ---------- */
@@ -394,7 +404,7 @@ a{color:inherit;text-decoration:none}
 
 /* ---------- Footer ---------- */
 .footer{position:relative;z-index:10}
-.footer-title{font-size:clamp(84px,20vw,300px);color:var(--mint);white-space:nowrap;margin:16px 0 40px}
+.footer-title{font-size:clamp(64px,15vw,240px);color:var(--mint);white-space:nowrap;margin:16px 0 40px}
 .footer-row{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap}
 .footer-links{display:flex;gap:28px;flex-wrap:wrap}
 .footer-links a{
@@ -418,7 +428,8 @@ a{color:inherit;text-decoration:none}
 /* ---------- Mobile ---------- */
 @media (max-width:860px){
   .header-note{display:none}
-  .wordmark{font-size:32px}
+  .wordmark{font-size:28px}
+  .wordmark-logo{width:34px;height:34px}
   .chapter-index{display:none}
   .hero-corner-r{display:none}
   .hotspot span{display:none}
@@ -438,10 +449,10 @@ a{color:inherit;text-decoration:none}
   .process-scroll{height:220vh}
   .process-stage{padding:88px 16px 36px}
   .process-head{grid-template-columns:1fr}
-  .process-head .display{font-size:clamp(52px,15vw,84px)}
+  .process-head .display{font-size:clamp(44px,13vw,72px)}
   .trail-svg{height:72px}
   .route-step{min-height:290px;padding:20px}
-  .route-step h3{font-size:44px}
+  .route-step h3{font-size:38px}
   .value-body{padding-left:20px}
   .team-grid{grid-template-columns:repeat(2,1fr)}
   .team-card:nth-child(even){margin-top:24px}
@@ -480,7 +491,7 @@ a{color:inherit;text-decoration:none}
 .stack-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.92)}
 .stack-card-shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(22,27,19,.92) 0%,rgba(22,27,19,.45) 42%,rgba(22,27,19,.05) 72%)}
 .stack-card-text{position:absolute;left:24px;right:24px;bottom:24px;display:flex;flex-direction:column;gap:10px;align-items:flex-start}
-.stack-card-title{font-size:clamp(48px,9vw,120px);line-height:.9;color:var(--mint)}
+.stack-card-title{font-size:clamp(42px,7.5vw,104px);line-height:.95;color:var(--mint)}
 .stack-card .caption{color:var(--mint)}
 @media (max-width:760px){
   .stack-card{top:76px;height:68svh;margin-bottom:20px}

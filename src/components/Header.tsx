@@ -27,6 +27,7 @@ export function Header({
           onNavigate("/#top");
         }}
       >
+        <img className="wordmark-logo" src="/assets/hawkance-logo.png" alt="Hawkance logo" />
         <span className="wiggle-text">Hawkance</span>
       </a>
       <p className="header-note">
