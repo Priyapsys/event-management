@@ -9,6 +9,14 @@ export interface ServiceItem {
   serviceParam: string;
 }
 
+export interface SmallEventCard {
+  number: string;
+  title: string;
+  subtitle: string;
+  src: string;
+  alt: string;
+}
+
 export interface FieldNotePhoto {
   src: string;
   alt: string;

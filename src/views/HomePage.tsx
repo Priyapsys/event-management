@@ -121,6 +121,24 @@ export function HomePage() {
         });
       }
 
+      const stackCards = gsap.utils.toArray<HTMLElement>(".stack-card");
+      stackCards.forEach((card, i) => {
+        const next = stackCards[i + 1];
+        if (!next) return;
+        gsap.to(card, {
+          scale: 0.92,
+          y: -14,
+          opacity: 0.75,
+          ease: "none",
+          scrollTrigger: {
+            trigger: next,
+            start: "top bottom",
+            end: "top top+=120",
+            scrub: true,
+          },
+        });
+      });
+
       gsap.utils.toArray<HTMLElement>(".scrub").forEach((title) => {
         gsap.fromTo(
           title,
@@ -412,6 +430,68 @@ export function HomePage() {
               </li>
             ))}
           </ul>
+        </section>
+
+        {/* ============ STACKING CARDS: scroll-driven, each rises over the previous ============ */}
+        <section
+          className="band band-dark stack-section"
+          id="signature"
+          data-theme="dark"
+          data-chapter-name="services"
+          aria-label="The kind of days we love"
+        >
+          <div className="band-head">
+            <p className="caption reveal">Signature styles</p>
+            <h2 className="display display-mint scrub reveal">
+              The kind of
+              <br />
+              days we love
+            </h2>
+            <p className="mono-small reveal">
+              Keep scrolling — each day rises over the last. Tap a card to enquire.
+            </p>
+          </div>
+          <div className="stack-cards">
+            <button
+              className="stack-card"
+              onClick={() => navigate(`/enquire?service=${encodeURIComponent("Garden party")}`)}
+              aria-label="Enquire about a garden party"
+            >
+              <img loading="lazy" decoding="async" src="/assets/small-garden-party.jpg" alt="Friends at a small garden party at night under string lights and bunting" />
+              <span className="stack-card-shade" aria-hidden="true" />
+              <span className="stack-card-text">
+                <span className="caption">01 — Small celebrations</span>
+                <span className="display stack-card-title">Garden Parties</span>
+                <span className="mono-small">String lights, good food, your favourite people.</span>
+              </span>
+            </button>
+            <button
+              className="stack-card"
+              onClick={() => navigate(`/enquire?service=${encodeURIComponent("Baby shower")}`)}
+              aria-label="Enquire about a baby shower"
+            >
+              <img loading="lazy" decoding="async" src="/assets/small-baby-shower.jpg" alt="Sage green and white baby shower table with baby's breath flowers and candles" />
+              <span className="stack-card-shade" aria-hidden="true" />
+              <span className="stack-card-text">
+                <span className="caption">02 — Small celebrations</span>
+                <span className="display stack-card-title">Baby Showers</span>
+                <span className="mono-small">Soft, sage and beautifully set.</span>
+              </span>
+            </button>
+            <button
+              className="stack-card"
+              onClick={() => navigate(`/enquire?service=${encodeURIComponent("Dinner party")}`)}
+              aria-label="Enquire about a dinner party"
+            >
+              <img loading="lazy" decoding="async" src="/assets/small-dinner-party.jpg" alt="Long dark-green dinner table with small lamps, neatly set for an intimate dinner party" />
+              <span className="stack-card-shade" aria-hidden="true" />
+              <span className="stack-card-text">
+                <span className="caption">03 — Small celebrations</span>
+                <span className="display stack-card-title">Dinner Parties</span>
+                <span className="mono-small">Intimate tables, lamp-lit evenings.</span>
+              </span>
+            </button>
+          </div>
         </section>
 
         {/* ============ ZOOM GATE ============ */}

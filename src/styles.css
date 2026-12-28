@@ -464,3 +464,28 @@ a{color:inherit;text-decoration:none}
 .hero-media picture{display:block;width:100%;height:100%}
 .subpage{padding-top:84px;background:var(--topo)}
 .subpage .band:first-child{padding-top:48px}
+
+/* ---------- Stacking cards (scroll-driven) ---------- */
+.stack-cards{position:relative}
+.stack-card{
+  position:sticky;top:92px;display:block;width:100%;height:min(74vh,660px);
+  margin:0 0 28px;padding:0;overflow:hidden;background:var(--forest);
+  border:1px solid var(--forest);color:var(--mint);text-align:left;cursor:pointer;
+  font:inherit;transform-origin:center top;will-change:transform,opacity;
+}
+.stack-card:nth-child(2){top:106px}
+.stack-card:nth-child(3){top:120px;margin-bottom:0}
+.stack-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.92)}
+.stack-card-shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(22,27,19,.92) 0%,rgba(22,27,19,.45) 42%,rgba(22,27,19,.05) 72%)}
+.stack-card-text{position:absolute;left:24px;right:24px;bottom:24px;display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.stack-card-title{font-size:clamp(48px,9vw,120px);line-height:.9;color:var(--mint)}
+.stack-card .caption{color:var(--mint)}
+@media (max-width:760px){
+  .stack-card{top:76px;height:68svh;margin-bottom:20px}
+  .stack-card:nth-child(2){top:88px}
+  .stack-card:nth-child(3){top:100px}
+  .stack-card-text{left:16px;right:16px;bottom:16px}
+}
+@media (prefers-reduced-motion:reduce){
+  .stack-card{position:relative;top:auto!important;transform:none!important;opacity:1!important}
+}

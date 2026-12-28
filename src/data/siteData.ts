@@ -2,6 +2,7 @@ import type {
   FieldNotePhoto,
   RouteStep,
   ServiceItem,
+  SmallEventCard,
   TeamMember,
   ValueItem,
 } from "../types";
@@ -179,6 +180,9 @@ export const EVENT_TYPE_OPTIONS: string[] = [
   "Corporate event",
   "Festival / public event",
   "Private party",
+  "Garden party",
+  "Baby shower",
+  "Dinner party",
   "Something else",
 ];
 
