@@ -63,8 +63,6 @@ export function SiteShell({ children }: { children: ReactNode }) {
       { rootMargin: "-45% 0px -50% 0px" }
     );
 
-    document.querySelectorAll("[data-theme]").forEach((s) => themeObserver.observe(s));
-
     const revealObserver = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
@@ -74,10 +72,26 @@ export function SiteShell({ children }: { children: ReactNode }) {
           }
         }
       },
-      { threshold: 0.12 }
+      { threshold: 0.01 }
     );
 
-    document.querySelectorAll(".reveal").forEach((el) => revealObserver.observe(el));
+    const observeAll = () => {
+      document.querySelectorAll("[data-theme]").forEach((s) => themeObserver.observe(s));
+      document.querySelectorAll<HTMLElement>(".reveal:not(.is-in)").forEach((el) => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight && rect.bottom > 0) {
+          el.classList.add("is-in");
+        } else {
+          revealObserver.observe(el);
+        }
+      });
+    };
+    observeAll();
+
+    const mutObserver = new MutationObserver(() => {
+      observeAll();
+    });
+    mutObserver.observe(document.body, { childList: true, subtree: true });
 
     const cleanups: Array<() => void> = [];
     if (window.matchMedia("(pointer: fine)").matches && !reduceMotion) {
@@ -113,8 +127,19 @@ export function SiteShell({ children }: { children: ReactNode }) {
     return () => {
       themeObserver.disconnect();
       revealObserver.disconnect();
+      mutObserver.disconnect();
       cleanups.forEach((fn) => fn());
     };
+  }, [pathname]);
+
+  useEffect(() => {
+    const hash = window.location.hash;
+    if (!hash) return;
+    const id = hash.slice(1);
+    const timer = setTimeout(() => {
+      document.getElementById(id)?.scrollIntoView({ behavior: "auto" });
+    }, 60);
+    return () => clearTimeout(timer);
   }, [pathname]);
 
   const openTrails = useCallback(() => {

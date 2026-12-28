@@ -14,7 +14,7 @@ const TRAILS_LINKS = [
   { num: "02", label: "Services", to: "/#services" },
   { num: "03", label: "Process", to: "/#process" },
   { num: "04", label: "Who we are", to: "/about" },
-  { num: "05", label: "The CEOs", to: "/about#team" },
+  { num: "05", label: "Our People", to: "/about#team" },
   { num: "06", label: "Enquire", to: "/enquire" },
 ];
 

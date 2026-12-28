@@ -393,12 +393,14 @@ a{color:inherit;text-decoration:none}
 #formStatus{color:var(--forest)}
 
 /* ---------- Footer ---------- */
+.footer{position:relative;z-index:10}
 .footer-title{font-size:clamp(84px,20vw,300px);color:var(--mint);white-space:nowrap;margin:16px 0 40px}
 .footer-row{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap}
 .footer-links{display:flex;gap:28px;flex-wrap:wrap}
 .footer-links a{
+  display:inline-block;padding:8px 0;cursor:pointer;
   font-size:11px;letter-spacing:.08em;text-transform:uppercase;
-  border-bottom:1px solid transparent;padding-bottom:3px;transition:border-color .25s ease;
+  border-bottom:1px solid transparent;transition:border-color .25s ease;
 }
 .footer-links a:hover{border-color:var(--mint)}
 .footer-caption{text-align:right;margin-right:min(190px,10vw)}

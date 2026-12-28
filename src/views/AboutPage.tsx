@@ -59,14 +59,14 @@ export function AboutPage() {
         </div>
       </section>
 
-      {/* ============ TEAM / CEOs (dark) ============ */}
+      {/* ============ TEAM / OUR PEOPLE (dark) ============ */}
       <section className="band band-dark team" id="team" data-theme="dark" data-chapter-name="team">
         <div className="band-head">
-          <p className="caption reveal">05 — The CEOs</p>
+          <p className="caption reveal">05 — Our People</p>
           <h2 className="display display-mint scrub reveal">
-            Meet the
+            The people behind{" "}
             <br />
-            trail guides
+            your experience
           </h2>
           <p className="mono-small reveal">
             Placeholder portraits and names — the real founders&apos; photos go here.

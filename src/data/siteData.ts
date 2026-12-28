@@ -138,38 +138,38 @@ export const VALUES: ValueItem[] = [
 
 export const TEAM_MEMBERS: TeamMember[] = [
   {
-    role: "CEO 01",
+    role: "Member 01",
     name: "Name to add",
     image: "/assets/ceo-1.jpg",
-    alt: "Generated placeholder portrait for CEO 1",
+    alt: "Generated placeholder portrait for team member 1",
     rotation: "-3deg",
   },
   {
-    role: "CEO 02",
+    role: "Member 02",
     name: "Name to add",
     image: "/assets/ceo-2.jpg",
-    alt: "Generated placeholder portrait for CEO 2",
+    alt: "Generated placeholder portrait for team member 2",
     rotation: "2deg",
   },
   {
-    role: "CEO 03",
+    role: "Member 03",
     name: "Name to add",
     image: "/assets/ceo-3.jpg",
-    alt: "Generated placeholder portrait for CEO 3",
+    alt: "Generated placeholder portrait for team member 3",
     rotation: "-2deg",
   },
   {
-    role: "CEO 04",
+    role: "Member 04",
     name: "Name to add",
     image: "/assets/ceo-4.jpg",
-    alt: "Generated placeholder portrait for CEO 4",
+    alt: "Generated placeholder portrait for team member 4",
     rotation: "3deg",
   },
   {
-    role: "CEO 05",
+    role: "Member 05",
     name: "Name to add",
     image: "/assets/ceo-5.jpg",
-    alt: "Generated placeholder portrait for CEO 5",
+    alt: "Generated placeholder portrait for team member 5",
     rotation: "-3deg",
   },
 ];

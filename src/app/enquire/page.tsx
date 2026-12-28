@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
 import { EnquirePage } from "../../views/EnquirePage";
 
 export const metadata: Metadata = {
@@ -9,9 +8,5 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return (
-    <Suspense fallback={null}>
-      <EnquirePage />
-    </Suspense>
-  );
+  return <EnquirePage />;
 }

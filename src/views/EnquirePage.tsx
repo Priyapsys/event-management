@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { useSearchParams } from "next/navigation";
 import { Footer } from "../components/Footer";
 import { useSite } from "../components/SiteShell";
 import { BUDGET_OPTIONS, EVENT_TYPE_OPTIONS } from "../data/siteData";
@@ -9,7 +8,6 @@ import type { EnquiryFormState } from "../types";
 
 export function EnquirePage() {
   const { navigate } = useSite();
-  const searchParams = useSearchParams();
   const [formState, setFormState] = useState<EnquiryFormState>({
     name: "",
     contact: "",
@@ -26,11 +24,16 @@ export function EnquirePage() {
   const textareaRef = useRef<HTMLTextAreaElement>(null);
 
   useEffect(() => {
-    const wanted = searchParams?.get("service");
-    if (wanted && EVENT_TYPE_OPTIONS.includes(wanted)) {
-      setFormState((prev) => ({ ...prev, eventType: wanted }));
-    }
-  }, [searchParams]);
+    const syncService = () => {
+      const wanted = new URLSearchParams(window.location.search).get("service");
+      if (wanted && EVENT_TYPE_OPTIONS.includes(wanted)) {
+        setFormState((prev) => ({ ...prev, eventType: wanted }));
+      }
+    };
+    syncService();
+    window.addEventListener("popstate", syncService);
+    return () => window.removeEventListener("popstate", syncService);
+  }, []);
 
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -98,7 +101,7 @@ export function EnquirePage() {
           </p>
         </div>
 
-        <form className="enquiry-form reveal" id="enquiryForm" onSubmit={handleSubmit} noValidate>
+        <form className="enquiry-form" id="enquiryForm" onSubmit={handleSubmit} noValidate>
           <label>
             Your name *
             <input

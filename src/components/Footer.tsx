@@ -9,6 +9,7 @@ export function Footer({ onNavigate }: FooterProps) {
     { label: "Services", to: "/#services" },
     { label: "Process", to: "/#process" },
     { label: "Who we are", to: "/about" },
+    { label: "Our People", to: "/about#team" },
     { label: "Enquire", to: "/enquire" },
   ];
 
