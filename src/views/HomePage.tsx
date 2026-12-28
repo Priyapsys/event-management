@@ -9,11 +9,8 @@ import { Lightbox } from "../components/Lightbox";
 import { useSite } from "../components/SiteShell";
 import { TopoTerrainCanvas } from "../components/TopoTerrainCanvas";
 import { FIELD_NOTES_PHOTOS, ROUTE_STEPS, SERVICES } from "../data/siteData";
-import type { ChapterId } from "../types";
 
 gsap.registerPlugin(ScrollTrigger);
-
-const CHAPTERS: ChapterId[] = ["top", "services", "process"];
 
 export function HomePage() {
   const { currentChapter, navigate, setModalOpen } = useSite();
@@ -183,18 +180,6 @@ export function HomePage() {
       prev === null ? 0 : (prev + 1) % FIELD_NOTES_PHOTOS.length
     );
   }, []);
-
-  const chapterIdx = CHAPTERS.indexOf(currentChapter);
-  const nextLabel = chapterIdx >= CHAPTERS.length - 1 ? "Meet the team →" : "Next chapter ↓";
-
-  const handleNextChapter = () => {
-    if (chapterIdx >= CHAPTERS.length - 1) {
-      navigate("/about");
-      return;
-    }
-    const next = CHAPTERS[chapterIdx + 1];
-    navigate(next === "top" ? "/#top" : `/#${next}`);
-  };
 
   return (
     <>
@@ -615,10 +600,6 @@ export function HomePage() {
           navigate(`/enquire?service=${encodeURIComponent(service)}`);
         }}
       />
-
-      <button className="next-chapter magnetic" id="nextChapter" onClick={handleNextChapter}>
-        {nextLabel}
-      </button>
     </>
   );
 }
